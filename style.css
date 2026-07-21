@@ -1,0 +1,804 @@
+/* ==========================================================================
+   AutoCorrect Consultancy - Core Styling (Swiss Minimalist System)
+   ========================================================================== */
+
+/* Design Tokens & Custom Properties */
+:root {
+  /* Colors - Strictly limited to off-white, deep charcoal, and secondary gray */
+  --color-bg: #F9F9F7;
+  --color-charcoal: #1A202C;
+  --color-muted: #8E929A;
+  --color-surface: #F3F3F0;
+  --color-surface-hover: #EBEBE8;
+  --color-line: rgba(26, 32, 44, 0.08);
+
+  /* Typography Stack */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Font Sizes - Strictly limited to exactly 3 sizes */
+  --font-size-hero: 72px;    /* Tier 1: Massive Scale */
+  --font-size-sub: 20px;     /* Tier 2: Sub-headings, category titles, service headers */
+  --font-size-body: 15px;    /* Tier 3: Body text, UI labels, footer links, form fields */
+
+  /* Layout Spacing */
+  --spacing-section: 80px;
+  --spacing-container: 1120px;
+  --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Media Query Scale Shifts (Preserves exact 3-size hierarchy on smaller viewports) */
+@media (max-width: 768px) {
+  :root {
+    --font-size-hero: 40px;
+    --font-size-sub: 18px;
+    --font-size-body: 14px;
+    --spacing-section: 40px;
+  }
+}
+
+/* Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  
+  /* Swiss Architectural alignment grid pattern background */
+  background-image: 
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Typography Hierarchy (Strict adherence to the 3 font sizes) */
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2, h3, .category-tab, .overlay-title, .overlay-title-small {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sub);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+p, button, input, textarea, a, .overlay-label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Shared Layout Containers */
+.container {
+  max-width: var(--spacing-container);
+  width: 90%;
+  margin: 0 auto;
+}
+
+.small-container {
+  max-width: 640px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Custom interactive scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Header logo & contact link */
+.header {
+  position: absolute;
+  top: 24px;
+  left: 5%;
+  right: 5%;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-svg {
+  color: var(--color-charcoal);
+  transition: transform var(--transition-smooth);
+}
+
+.logo:hover .logo-svg {
+  transform: rotate(-10deg);
+}
+
+.logo-text {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.header-contact-btn {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  outline: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.header-contact-btn:hover {
+  color: var(--color-charcoal);
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  transition: color var(--transition-fast);
+}
+
+.footer-logo:hover {
+  color: var(--color-charcoal);
+}
+
+/* --------------------------------------------------------------------------
+   Page-Load Reveal Animations (Hero)
+   -------------------------------------------------------------------------- */
+.line-container {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 4px;
+}
+
+.reveal-text {
+  display: inline-block;
+  transform: translateY(102%);
+  animation: text-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-text.delay-1 {
+  animation-delay: 0.15s;
+}
+
+.reveal-text.delay-2 {
+  animation-delay: 0.3s;
+}
+
+@keyframes text-reveal {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-Driven Reveal Transitions
+   -------------------------------------------------------------------------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section (Page 1 - Centered)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-left: 5%;
+  padding-right: 5%;
+  position: relative;
+  overflow: hidden; /* Clips background video bounds */
+}
+
+.hero-video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(249, 249, 247, 0.82); /* Sophisticated off-white overlay */
+  z-index: 2;
+}
+
+.hero-content {
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-logo-wrapper {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-logo-svg {
+  color: var(--color-charcoal);
+  animation: logo-fade-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logo-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.hero-subtitle {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sub);
+  color: var(--color-muted);
+  margin-top: 16px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Scroll indicator utilizing Common Destiny keyframes */
+.scroll-indicator {
+  background: none;
+  border: none;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  position: absolute;
+  bottom: 45px; /* Shifted up slightly to avoid hugging the page bottom/next header */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.3s ease;
+  outline: none;
+  z-index: 3;
+}
+
+.scroll-indicator:hover {
+  opacity: 0.6;
+}
+
+.scroll-text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-muted);
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+}
+
+.arrow-svg {
+  animation: scroll-bounce 2s infinite;
+}
+
+@keyframes scroll-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Solutions & Brief Builder Section (Page 2 - 100vh strictly constrained)
+   -------------------------------------------------------------------------- */
+.solutions-section {
+  height: 100vh;
+  min-height: 580px;
+  padding-top: 115px; /* Elegantly separates from scroll arrow on scroll down */
+  padding-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden; /* Clips background video bounds */
+}
+
+.solutions-section .container {
+  position: relative;
+  z-index: 3;
+}
+
+.solutions-header {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+/* Email and Phone input fields at the front of the form */
+.user-details-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.details-input {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  padding: 8px 14px;
+  color: var(--color-charcoal);
+  outline: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.details-input:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-muted);
+}
+
+.details-input:focus {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-charcoal);
+}
+
+@media (max-width: 600px) {
+  .solutions-section {
+    padding-top: 80px;
+  }
+  .user-details-inputs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Interactive Brief Builder Block */
+.brief-builder {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.builder-label {
+  display: block;
+  font-size: var(--font-size-body);
+  color: var(--color-muted);
+  margin-bottom: 4px;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+.builder-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Enlarge keywords buttons to make them visual and pressworthy */
+.brief-keyword {
+  background: none;
+  border: 1px solid var(--color-line);
+  color: var(--color-muted);
+  padding: 5px 10px;
+  font-size: 1.15rem; /* Large, pressworthy but optimized height */
+  text-transform: lowercase;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  outline: none;
+  cursor: pointer;
+}
+
+.brief-keyword:hover {
+  border-color: var(--color-charcoal);
+  color: var(--color-charcoal);
+}
+
+.brief-keyword.selected {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-bg);
+}
+
+/* Textarea challenge form wrapper */
+.challenge-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.input-wrapper {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  transition: background-color var(--transition-smooth),
+              border-color var(--transition-smooth),
+              transform var(--transition-smooth);
+}
+
+.input-wrapper:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-muted);
+}
+
+.input-wrapper:focus-within {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-charcoal);
+  transform: translateY(-1px);
+}
+
+.borderless-input {
+  width: 100%;
+  min-height: 60px; /* Reduced min-height to fit page limits */
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 10px 14px;
+  resize: none; /* Fixed height for strictly 2-page fit */
+  color: var(--color-charcoal);
+}
+
+
+.borderless-input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+
+/* Stacking buttons side-by-side on desktop for compact spacing */
+.form-actions-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+/* Large Submit Button */
+.submit-button-large {
+  width: 100%;
+  background-color: var(--color-charcoal);
+  color: var(--color-bg);
+  border: 1px solid var(--color-charcoal);
+  padding: 12px 16px;
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.submit-button-large:hover {
+  background-color: transparent;
+  color: var(--color-charcoal);
+}
+
+.btn-arrow {
+  transition: transform var(--transition-smooth);
+}
+
+.submit-button-large:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Contact Button inside Actions Stack */
+.contact-button-large {
+  width: 100%;
+  background: none;
+  border: 1.5px solid var(--color-charcoal);
+  color: var(--color-charcoal);
+  padding: 12px 16px;
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  outline: none;
+  cursor: pointer;
+}
+
+.contact-button-large:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-bg);
+}
+
+.contact-logo-svg {
+  transition: transform var(--transition-smooth);
+}
+
+.contact-button-large:hover .contact-logo-svg {
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .solutions-section {
+    height: auto;
+    min-height: 100vh;
+    padding-top: 80px;
+    padding-bottom: 40px;
+  }
+  .form-actions-stack {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Form success message */
+.success-message {
+  display: none;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-charcoal);
+  padding: 24px;
+  text-align: left;
+  animation: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.success-message.active {
+  display: block;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.footer {
+  width: 100%;
+  padding: 16px 5%;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--color-line);
+}
+
+.footer-link {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-weight: 400;
+  transition: color var(--transition-fast);
+  outline: none;
+}
+
+.footer-link:hover {
+  color: var(--color-charcoal);
+}
+
+/* --------------------------------------------------------------------------
+   Minimalist Overlay Drawers (Modal System)
+   -------------------------------------------------------------------------- */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(249, 249, 247, 0.99);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 100px 5% 60px 5%; /* Padding accommodates the close button and guarantees bottom breathing room */
+  overflow-y: auto;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.close-overlay {
+  position: absolute;
+  top: 32px;
+  right: 5%;
+  background: none;
+  border: none;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  outline: none;
+  transition: opacity 0.3s ease;
+}
+
+.close-overlay:hover {
+  opacity: 0.6;
+}
+
+.overlay-content {
+  max-width: var(--spacing-container);
+  width: 100%;
+  margin: auto 0; /* Center vertically if fits, scroll if overflows */
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.overlay.active .overlay-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 60px; /* Aligns comfortably on smaller screens */
+  letter-spacing: -0.02em;
+}
+
+.overlay-label {
+  color: var(--color-muted);
+  font-size: var(--font-size-body);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.overlay-detail-link {
+  font-family: var(--font-display);
+  font-size: 1.5rem; /* Enlarge details for premium editorial look (24px on desktop) */
+  font-weight: 400;
+  color: var(--color-charcoal);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--color-charcoal);
+  align-self: flex-start;
+  padding-bottom: 2px;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
+}
+
+.overlay-detail-link:hover {
+  opacity: 0.6;
+}
+
+.overlay-subtitle-small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body); /* 15px */
+  color: var(--color-muted);
+  margin-top: 4px;
+  text-transform: lowercase;
+}
+
+/* Credentials Overlay Grid */
+.overlay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+}
+
+.overlay-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.text-link {
+  color: var(--color-charcoal);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-charcoal);
+  transition: opacity 0.3s ease;
+}
+
+.text-link:hover {
+  opacity: 0.6;
+}
+
+/* Mobile responsive details styling overrides */
+@media (max-width: 768px) {
+  .overlay-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .overlay-title {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .scroll-indicator {
+    bottom: 30px; /* Maximize vertical height for title copy on small viewports */
+  }
+  .overlay-detail-link {
+    font-size: 1.25rem; /* Clean vertical scale for smaller mobile widths */
+  }
+}

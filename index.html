@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCorrect Consulting | Chinmay Hebbar</title>
+  <meta name="description" content="High-end, minimalist advisory and consulting by Chinmay Hebbar. Bespoke strategies for Marketing, Technology, Personal, and Financial growth.">
+  
+  <!-- Typography System: Playfair Display for Hero, Inter for UI/Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Minimal Brand Header with Logo & Contact Trigger -->
+  <header class="header reveal-on-scroll">
+    <div class="logo">
+      <svg class="logo-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 20L12 4L21 20" />
+        <path d="M9 12H15" />
+        <path d="M12 4v8" stroke-dasharray="1 2" stroke-width="1.5" />
+      </svg>
+      <span class="logo-text">AutoCorrect</span>
+    </div>
+    <button class="header-contact-btn" id="header-contact-trigger">Contact</button>
+  </header>
+
+  <!-- Hero Section (Page 1 - Centered Layout with Logo) -->
+  <section class="hero-section" id="hero">
+    <!-- Landing Page Background Video -->
+    <div class="hero-video-wrapper">
+      <video class="hero-video" autoplay loop muted playsinline>
+        <source src="video/90f4f4af-acd6-48a9-bc65-a76575930a03.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      
+      <!-- Logo inside first page -->
+      <div class="hero-logo-wrapper">
+        <svg class="hero-logo-svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 20L12 4L21 20" />
+          <path d="M9 12H15" />
+          <path d="M12 4v8" stroke-dasharray="1 2" stroke-width="1.5" />
+        </svg>
+      </div>
+      
+      <h1 class="hero-title">
+        <span class="line-container">
+          <span class="reveal-text">AutoCorrect</span>
+        </span><br>
+        <span class="line-container">
+          <span class="reveal-text delay-1">Consulting</span>
+        </span><br>
+        <span class="line-container">
+          <span class="reveal-text delay-2 hero-subtitle">by Chinmay Hebbar</span>
+        </span>
+      </h1>
+      
+    </div>
+
+    <!-- Subtle scroll indicator utilizing Common Destiny -->
+    <button class="scroll-indicator" id="scroll-btn" aria-label="Scroll to solutions">
+      <span class="scroll-text">scroll down</span>
+      <svg class="arrow-svg" viewBox="0 0 24 24" width="24" height="24">
+        <line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="1.5" />
+        <polyline points="7,15 12,20 17,15" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+  </section>
+
+  <!-- Brief Builder Section (Page 2 - Direct Input) -->
+  <section class="solutions-section" id="solutions">
+    <!-- Landing Page Background Video -->
+    <div class="hero-video-wrapper">
+      <video class="hero-video" autoplay loop muted playsinline>
+        <source src="video/90f4f4af-acd6-48a9-bc65-a76575930a03.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+
+    <div class="container small-container text-center">
+      
+      <!-- Section Title -->
+      <h2 class="solutions-header reveal-on-scroll">What solutions are you looking for?</h2>
+      
+      <div class="reveal-on-scroll">
+        <form class="challenge-form" id="challenge-form">
+          
+          <!-- Contact details sections at the front before options -->
+          <div class="user-details-inputs">
+            <div class="input-field-wrapper">
+              <input type="email" id="user-email" class="details-input" placeholder="your email" required>
+            </div>
+            <div class="input-field-wrapper">
+              <input type="tel" id="user-phone" class="details-input" placeholder="your phone" required>
+            </div>
+          </div>
+          
+          <!-- Interactive Brief Builder Selection Grid (Flat cloud layout) -->
+          <div class="brief-builder">
+            <span class="builder-label">Select requirements to build your brief:</span>
+            <div class="builder-keywords">
+              <button type="button" class="brief-keyword" data-keyword="online marketing">online marketing</button>
+              <button type="button" class="brief-keyword" data-keyword="offline marketing">offline marketing</button>
+              <button type="button" class="brief-keyword" data-keyword="social media">social media</button>
+              <button type="button" class="brief-keyword" data-keyword="website building">website building</button>
+              <button type="button" class="brief-keyword" data-keyword="app building">app building</button>
+              <button type="button" class="brief-keyword" data-keyword="personal identity">personal identity</button>
+              <button type="button" class="brief-keyword" data-keyword="content shoot">content shoot</button>
+              <button type="button" class="brief-keyword" data-keyword="and more">and more</button>
+            </div>
+          </div>
+          
+          <!-- Textarea wrapper -->
+          <div class="input-wrapper">
+            <textarea class="borderless-input" id="challenge-input" placeholder="What keeps you awake at night? Outline the operational, marketing, or financial bottleneck..." required></textarea>
+          </div>
+          
+          <!-- Actions container to stack buttons cleanly -->
+          <div class="form-actions-stack">
+            <button type="submit" class="submit-button-large" id="submit-btn">
+              Submit Brief
+              <span class="btn-arrow">→</span>
+            </button>
+            
+            <button type="button" class="contact-button-large" id="direct-contact-btn">
+              <svg class="contact-logo-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20L12 4L21 20" />
+                <path d="M9 12H15" />
+                <path d="M12 4v8" stroke-dasharray="1 2" stroke-width="1.5" />
+              </svg>
+              contact chinmay directly
+            </button>
+          </div>
+        </form>
+        
+        <!-- Success State Overlay -->
+        <div class="success-message" id="success-msg" aria-hidden="true">
+          <h3 class="bento-title">Acknowledge.</h3>
+          <p class="bento-desc">Your profile and challenge description have been received. We will initiate contact within 24 hours of strategic review.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer with Credentials -->
+  <footer class="footer reveal-on-scroll">
+    <div class="footer-logo">
+      <svg class="logo-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 20L12 4L21 20" />
+        <path d="M9 12H15" />
+        <path d="M12 4v8" stroke-dasharray="1 2" stroke-width="1.5" />
+      </svg>
+    </div>
+    <button class="footer-link" id="credentials-trigger">Credentials</button>
+  </footer>
+
+  <!-- Contact Full-screen Minimalist Overlay (Swiss Grid Redesign) -->
+  <div class="overlay" id="contact-overlay" aria-hidden="true">
+    <button class="close-overlay" id="close-contact" aria-label="Close panel">Close ×</button>
+    <div class="overlay-content">
+      <h2 class="overlay-title">Contact</h2>
+      <div class="overlay-grid">
+        <div class="overlay-block">
+          <div class="overlay-logo-wrapper" style="margin-bottom: 12px; color: var(--color-charcoal);">
+            <svg class="logo-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20L12 4L21 20" />
+              <path d="M9 12H15" />
+              <path d="M12 4v8" stroke-dasharray="1 2" stroke-width="1.5" />
+            </svg>
+          </div>
+          <span class="overlay-label">Communications</span>
+          <p class="overlay-text">For direct advisory engagements, project brief validation, or strategic queries. Direct correspondence is monitored continuously.</p>
+        </div>
+        <div class="overlay-block">
+          <span class="overlay-label">Email Address</span>
+          <a href="mailto:chinmaykrs@gmail.com" class="overlay-detail-link">chinmaykrs@gmail.com</a>
+        </div>
+        <div class="overlay-block">
+          <span class="overlay-label">Phone & WhatsApp</span>
+          <a href="https://wa.me/919289189007" target="_blank" class="overlay-detail-link">+91 9289189007</a>
+          <span class="overlay-subtitle-small" style="margin-top: 4px;">call / whatsapp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credentials Full-screen Minimalist Overlay -->
+  <div class="overlay" id="credentials-overlay" aria-hidden="true">
+    <button class="close-overlay" id="close-credentials" aria-label="Close panel">Close ×</button>
+    <div class="overlay-content">
+      <h2 class="overlay-title">Credentials</h2>
+      <div class="overlay-grid">
+        <div class="overlay-block">
+          <span class="overlay-label">About Chinmay Hebbar</span>
+          <p class="overlay-text">Chinmay is a strategic advisor operating at the intersection of technological architectures, growth pipelines, and financial optimization systems.</p>
+        </div>
+        <div class="overlay-block">
+          <span class="overlay-label">Selected Operations</span>
+          <p class="overlay-text">Successfully scaled core engineering architectures for growth startups. Restructured multi-million portfolio allocation matrices. Advised international brands on narrative adjustments and market entries.</p>
+        </div>
+        <div class="overlay-block">
+          <span class="overlay-label">Principles</span>
+          <p class="overlay-text">First-principles reasoning. Deep technical infrastructure. Radical transparency. Execution above rhetoric.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
